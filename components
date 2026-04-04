@@ -1,0 +1,43 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+
+export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <header className="bg-white shadow-md sticky top-0 z-50">
+      <nav className="container-mobile flex justify-between items-center py-4">
+        <Link to="/" className="text-xl font-bold text-blue-600">
+          Workshop Booking
+        </Link>
+        
+        {/* Mobile menu button */}
+        <button 
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden p-2"
+          aria-label="Toggle menu"
+        >
+          ☰
+        </button>
+
+        {/* Desktop navigation */}
+        <div className="hidden md:flex gap-6">
+          <Link to="/" className="hover:text-blue-600">Home</Link>
+          <Link to="/workshops" className="hover:text-blue-600">Workshops</Link>
+          <Link to="/booking" className="hover:text-blue-600">Book Now</Link>
+        </div>
+
+        {/* Mobile navigation */}
+        {isMenuOpen && (
+          <div className="absolute top-full left-0 right-0 bg-white shadow-md md:hidden">
+            <div className="flex flex-col p-4 gap-3">
+              <Link to="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
+              <Link to="/workshops" onClick={() => setIsMenuOpen(false)}>Workshops</Link>
+              <Link to="/booking" onClick={() => setIsMenuOpen(false)}>Book Now</Link>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+}
